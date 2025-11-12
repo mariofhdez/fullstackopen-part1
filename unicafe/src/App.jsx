@@ -2,6 +2,13 @@ import { useState } from 'react'
 
 const Button = ({handleClick, text}) => <button onClick={handleClick}>{text}</button>
 
+function average( good, bad, total) {
+  console.log(good, bad, total)
+  if(total === 0) return 0;
+  const sum = good * 1 + bad * -1
+  return sum / total;
+} 
+
 const App = () => {
   const [good, setGood] = useState(0)
   const [neutral, setNeutral] = useState(0)
@@ -9,22 +16,35 @@ const App = () => {
 
   const [total, setTotal] = useState(0)
 
+  const [avg, setAvg] = useState(0)
+  const [positive, setPositive] = useState(0)
+
   const handleGood = () => {
-    setTotal(total + 1)
-    setGood(good + 1)
+    const g = good + 1
+    const t = total + 1
+    setTotal(t)
+    setGood(g)
+    setAvg(average(g, bad, t))
+    setPositive(g/t*100)
   }
 
   const handleNeutral = () => {
-    setTotal(total + 1)
-    setNeutral(neutral + 1)
+    const n = neutral + 1
+    const t = total +1
+    setNeutral(n)
+    setTotal(t)
+    setAvg(average(good, bad, t))
+    setPositive(good/t*100)
   }
 
   const handleBad = () => {
-    setTotal(total + 1)
-    setBad(bad + 1)
+    const b = bad + 1
+    const t = total +1
+    setTotal(t)
+    setBad(b)
+    setAvg(average(good, b, t))
+    setPositive(good/t*100)
   }
-
-  console.log(total)
 
   return (
     <>
@@ -36,6 +56,9 @@ const App = () => {
       <p>good {good}</p>
       <p>neutral {neutral}</p>
       <p>bad {bad}</p>
+      <p>all {total}</p>
+      <p>average {avg}</p>
+      <p>positive {positive} %</p>
     </>
   )
 }
