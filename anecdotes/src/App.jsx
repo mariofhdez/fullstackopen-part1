@@ -18,6 +18,9 @@ const App = () => {
     'The only way to go fast, is to go well.'
   ]
 
+  const [votes, setVotes] = useState([0,0,0,0,0,0,0])
+  console.log(votes)
+
   const [selected, setSelected] = useState(0)
 
   const onNextAnecdote = () => {
@@ -26,9 +29,17 @@ const App = () => {
     setSelected(random)
   }
 
+  const onVote = () => {
+    const copy = [...votes]
+    copy[selected] +=1
+    setVotes(copy)
+  }
+
   return(
     <>
       <p>{anecdotes[selected]}</p>
+      <p>has {votes[selected]} votes</p>
+      <button onClick={onVote}>vote</button>
       <button onClick={onNextAnecdote}>next anecdote</button>
     </>
   )
