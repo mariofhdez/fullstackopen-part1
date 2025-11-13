@@ -11,7 +11,10 @@ function average( good, bad, total) {
 
 const StatisticsLine = ({text, value}) => {
   return (
-    <p>{text} {value} {(text==="positive")? '%':'' }</p>
+    <tr>
+      <td>{text}</td>
+      <td>{value} {(text==="positive")? '%':'' }</td>
+    </tr>
   )
 }
 
@@ -24,12 +27,16 @@ const Statistics = ({ good, neutral, bad, total, avg, positive }) => {
   return (
     <>
       <h1>statistics</h1>
-      <StatisticsLine text="good" value={good}/>
-      <StatisticsLine text="neutral" value={neutral}/>
-      <StatisticsLine text="bad" value={bad}/>
-      <StatisticsLine text="all" value={total}/>
-      <StatisticsLine text="average" value={avg}/>
-      <StatisticsLine text="positive" value={positive} />
+      <table>
+        <tbody>
+          <StatisticsLine text="good" value={good}/>
+          <StatisticsLine text="neutral" value={neutral}/>
+          <StatisticsLine text="bad" value={bad}/>
+          <StatisticsLine text="all" value={total}/>
+          <StatisticsLine text="average" value={avg}/>
+          <StatisticsLine text="positive" value={positive} />
+        </tbody>
+      </table>
     </>
   )
 }
