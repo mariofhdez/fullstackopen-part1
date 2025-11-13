@@ -6,6 +6,33 @@ function getRandomIntInclusive(min, max) {
   return Math.floor(Math.random() * (max-min+1) + min)
 }
 
+Array.prototype.max = function() {
+  return Math.max.apply(null, this);
+};
+
+const Anecdote = ({anecdote, votes}) => {
+  return (
+    <>
+      <p>{anecdote}</p>
+      <p>Has {votes} votes</p>
+    </>
+  )
+}
+
+const MastVoted = ({anecdote, votes}) => {
+  if(votes === 0) {
+    return (
+      <p>There is no Most Voted anecdote yet</p>
+    )
+  }
+  return(
+    <>
+      <h1>Anecdote with most votes</h1>
+      <Anecdote anecdote={anecdote} votes={votes} />
+    </>
+  )
+}
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -22,6 +49,7 @@ const App = () => {
   console.log(votes)
 
   const [selected, setSelected] = useState(0)
+  const [mostVoted, setMostVoted] = useState(0)
 
   const onNextAnecdote = () => {
     const random = getRandomIntInclusive(0,(anecdotes.length - 1))
@@ -33,14 +61,15 @@ const App = () => {
     const copy = [...votes]
     copy[selected] +=1
     setVotes(copy)
+    setMostVoted(copy.indexOf(copy.max()))
   }
 
   return(
     <>
-      <p>{anecdotes[selected]}</p>
-      <p>has {votes[selected]} votes</p>
+      <Anecdote anecdote={anecdotes[selected]} votes={votes[selected]} />
       <button onClick={onVote}>vote</button>
       <button onClick={onNextAnecdote}>next anecdote</button>
+      <MastVoted anecdote={anecdotes[mostVoted]} votes={votes[mostVoted]} />
     </>
   )
 }
